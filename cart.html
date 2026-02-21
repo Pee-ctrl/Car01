@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตะกร้าสินค้า</title>
+
+<style>
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background:#0f0f0f;
+    margin:0;
+    padding:20px;
+    color:#fff;
+}
+
+/* Header */
+.header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.back-btn{
+    background:#1c1c1c;
+    border:none;
+    color:#fff;
+    padding:8px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#d4af37;
+    color:#000;
+}
+
+.header h2{
+    margin:0;
+}
+
+/* Cart box */
+.cart-box{
+    background:#1c1c1c;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* Item */
+.cart-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:15px 0;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.cart-img{
+    width:90px;
+    height:90px;
+    object-fit:contain;
+    border-radius:10px;
+    background:#2a2a2a;
+    padding:5px;
+}
+
+.cart-detail{
+    flex:1;
+}
+
+.cart-detail strong{
+    font-size:15px;
+}
+
+.price{
+    color:#d4af37;
+    margin-top:4px;
+}
+
+/* Qty control */
+.qty-control{
+    margin-top:8px;
+}
+
+.qty-control button{
+    padding:5px 10px;
+    margin:0 5px;
+    border:none;
+    background:#d4af37;
+    color:#000;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.qty-control span{
+    font-weight:bold;
+}
+
+/* Total */
+.total{
+    text-align:right;
+    font-size:18px;
+    font-weight:bold;
+    margin-top:20px;
+    color:#d4af37;
+}
+
+/* Checkout button */
+.btn{
+    margin-top:25px;
+    width:100%;
+    padding:14px;
+    background:linear-gradient(45deg,#d4af37,#f1c40f);
+    color:#000;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(212,175,55,0.3);
+}
+
+/* Empty cart */
+.empty{
+    text-align:center;
+    padding:60px 20px;
+    color:#aaa;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <button class="back-btn" onclick="goBack()">← กลับ</button>
+    <h2>🛒 ตะกร้าสินค้า</h2>
+</div>
+
+<div class="cart-box" id="cartBox"></div>
+
+<button class="btn" onclick="goCheckout()">ดำเนินการต่อ</button>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function renderCart(){
+    let box = document.getElementById("cartBox");
+    let total = 0;
+    box.innerHTML = "";
+
+    if(cart.length === 0){
+        box.innerHTML = `<div class="empty">ยังไม่มีสินค้าในตะกร้า</div>`;
+        return;
+    }
+
+    cart.forEach((item, i)=>{
+        total += item.price * item.qty;
+
+        box.innerHTML += `
+            <div class="cart-item">
+                <img src="${item.image || ''}" 
+                     class="cart-img"
+                     onerror="this.src='https://dummyimage.com/100x100/444/fff&text=No+Image'">
+
+                <div class="cart-detail">
+                    <div><strong>${item.name}</strong></div>
+                    <div class="price">฿${item.price}</div>
+
+                    <div class="qty-control">
+                        <button onclick="decreaseQty(${i})">-</button>
+                        <span>${item.qty}</span>
+                        <button onclick="increaseQty(${i})">+</button>
+                    </div>
+                </div>
+
+                <div style="font-weight:bold;">
+                    ฿${item.price * item.qty}
+                </div>
+            </div>
+        `;
+    });
+
+    box.innerHTML += `<div class="total">รวมทั้งหมด: ฿${total}</div>`;
+}
+
+function increaseQty(i){
+    cart[i].qty++;
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+}
+
+function decreaseQty(i){
+    if(cart[i].qty > 1){
+        cart[i].qty--;
+    }else{
+        cart.splice(i,1);
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+}
+
+function goCheckout(){
+    if(cart.length === 0){
+        alert("ไม่มีสินค้าในตะกร้า");
+        return;
+    }
+    window.location.href = "checkout.html";
+}
+
+function goBack(){
+    window.history.back();
+}
+
+renderCart();
+</script>
+
+</body>
+</html>

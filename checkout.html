@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>กรอกข้อมูลจัดส่ง</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f6f9;
+    padding:20px;
+}
+
+.form-box{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+.payment{
+    display:flex;
+    gap:10px;
+    margin:10px 0;
+}
+
+.payment button{
+    flex:1;
+    padding:10px;
+    border-radius:6px;
+    border:none;
+    cursor:pointer;
+}
+
+.transfer{background:#4caf50;color:white;}
+.cod{background:#2196f3;color:white;}
+
+.submit-btn{
+    width:100%;
+    padding:12px;
+    background:#ff5722;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<h2>📦 ข้อมูลจัดส่ง</h2>
+
+<div class="form-box">
+    <input type="text" id="name" placeholder="ชื่อ - นามสกุล">
+    <input type="text" id="phone" placeholder="เบอร์โทร">
+    <textarea id="address" placeholder="ที่อยู่"></textarea>
+
+    <div class="payment">
+        <button class="transfer" onclick="selectPay('โอนเงิน')">โอนเงิน</button>
+        <button class="cod" onclick="selectPay('เก็บปลายทาง')">เก็บปลายทาง</button>
+    </div>
+
+    <button class="submit-btn" onclick="submitOrder()">ยืนยันสั่งซื้อ</button>
+</div>
+
+<script>
+let paymentMethod = "";
+
+function selectPay(method){
+    paymentMethod = method;
+    alert("เลือก: " + method);
+}
+
+function generateOrderId(){
+    return "TS" + Date.now();
+}
+
+function submitOrder(){
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let address = document.getElementById("address").value;
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if(!name || !phone || !address || !paymentMethod){
+        alert("กรอกข้อมูลให้ครบ");
+        return;
+    }
+
+    let orderId = generateOrderId();
+
+    let orderData = {
+        orderId,
+        name,
+        phone,
+        address,
+        paymentMethod,
+        cart
+    };
+
+    localStorage.setItem("orderData", JSON.stringify(orderData));
+
+    window.location.href = "success.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ติดตามสถานะคำสั่งซื้อ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Noto Sans Thai',sans-serif;
+}
+
+body{
+    background:#0f0f0f;
+    color:#fff;
+}
+
+/* Header */
+.header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:18px 20px;
+    background:#1a1a1a;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.back-btn{
+    background:#2a2a2a;
+    border:none;
+    color:#fff;
+    padding:8px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#d4af37;
+    color:#000;
+}
+
+.header-title{
+    font-weight:600;
+    font-size:18px;
+}
+
+/* Container */
+.container{
+    padding:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:80vh;
+}
+
+/* Empty Box */
+.empty-box{
+    background:#1c1c1c;
+    border-radius:20px;
+    padding:40px 30px;
+    text-align:center;
+    width:100%;
+    max-width:400px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+
+.empty-icon{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.empty-title{
+    font-size:20px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.empty-text{
+    font-size:14px;
+    color:#aaa;
+    margin-bottom:30px;
+}
+
+/* Button */
+.btn-home{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#d4af37,#f1c40f);
+    color:#000;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-home:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(212,175,55,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <button class="back-btn" onclick="window.history.back()">←</button>
+    <div class="header-title">📦 สถานะคำสั่งซื้อ</div>
+</div>
+
+<div class="container">
+
+    <div class="empty-box">
+        <div class="empty-icon">🛒</div>
+        <div class="empty-title">ยังไม่มีการสั่งซื้อ</div>
+        <div class="empty-text">
+            เมื่อคุณสั่งซื้อสินค้า<br>
+            สถานะคำสั่งซื้อจะแสดงที่นี่
+        </div>
+
+        <button class="btn-home" onclick="window.location.href='index2.html'">
+            ไปเลือกสินค้า
+        </button>
+    </div>
+
+</div>
+
+</body>
+</html>

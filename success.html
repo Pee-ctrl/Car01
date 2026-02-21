@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สั่งซื้อสำเร็จ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Noto Sans Thai',sans-serif;
+}
+
+body{
+    background:#0f0f0f;
+    color:#fff;
+    padding:20px;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+}
+
+.box{
+    background:#1c1c1c;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+
+.success-icon{
+    font-size:60px;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.title{
+    text-align:center;
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.order-id{
+    text-align:center;
+    color:#d4af37;
+    margin-bottom:25px;
+}
+
+.section{
+    margin-bottom:20px;
+    padding-bottom:15px;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.section-title{
+    font-weight:600;
+    margin-bottom:8px;
+    color:#d4af37;
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    margin-bottom:6px;
+    color:#ccc;
+}
+
+.total{
+    text-align:right;
+    font-size:18px;
+    font-weight:700;
+    margin-top:15px;
+}
+
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:15px;
+    transition:0.3s;
+}
+
+.btn-gold{
+    background:linear-gradient(45deg,#d4af37,#f1c40f);
+    color:#000;
+}
+
+.btn-gold:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(212,175,55,0.3);
+}
+
+.btn-dark{
+    background:#2a2a2a;
+    color:#fff;
+}
+
+.btn-dark:hover{
+    background:#333;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="box">
+
+    <div class="success-icon">🎉</div>
+    <div class="title">สั่งซื้อสำเร็จ</div>
+    <div class="order-id" id="orderId"></div>
+
+    <div class="section">
+        <div class="section-title">ข้อมูลผู้สั่งซื้อ</div>
+        <div id="customerInfo"></div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">รายการสินค้า</div>
+        <div id="orderItems"></div>
+        <div class="total" id="orderTotal"></div>
+    </div>
+
+    <button class="btn btn-gold" onclick="goTracking()">
+        ดูสถานะคำสั่งซื้อ
+    </button>
+
+    <button class="btn btn-dark" onclick="goHome()">
+        กลับหน้าหลัก
+    </button>
+
+</div>
+
+</div>
+
+<script>
+let order = JSON.parse(localStorage.getItem("orderData"));
+
+if(order){
+
+    // แสดงเลขออเดอร์
+    document.getElementById("orderId").innerText =
+        "เลขออเดอร์: " + order.orderId;
+
+    // แสดงข้อมูลลูกค้า
+    let customerHTML = `
+        <div class="item"><span>ชื่อ:</span><span>${order.name || '-'}</span></div>
+        <div class="item"><span>เบอร์โทร:</span><span>${order.phone || '-'}</span></div>
+        <div class="item"><span>ที่อยู่:</span><span>${order.address || '-'}</span></div>
+    `;
+    document.getElementById("customerInfo").innerHTML = customerHTML;
+
+    // แสดงสินค้า
+    let total = 0;
+    let itemsHTML = "";
+
+    if(order.items && order.items.length > 0){
+        order.items.forEach(item=>{
+            total += item.price * item.qty;
+            itemsHTML += `
+                <div class="item">
+                    <span>${item.name} x${item.qty}</span>
+                    <span>฿${item.price * item.qty}</span>
+                </div>
+            `;
+        });
+    }
+
+    document.getElementById("orderItems").innerHTML = itemsHTML;
+    document.getElementById("orderTotal").innerText = "รวมทั้งหมด: ฿" + total;
+
+    // ล้างตะกร้า
+    localStorage.removeItem("cart");
+
+}else{
+    document.querySelector(".box").innerHTML = `
+        <div class="title">ไม่พบข้อมูลคำสั่งซื้อ</div>
+        <button class="btn btn-gold" onclick="goHome()">กลับหน้าหลัก</button>
+    `;
+}
+
+function goTracking(){
+    window.location.href = "tracking.html";
+}
+
+function goHome(){
+    window.location.href = "index2.html";
+}
+</script>
+
+</body>
+</html>
